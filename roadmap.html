@@ -32,7 +32,7 @@
   <section class="section roadmap-header">
     <div class="wrap">
       <h1 class="display roadmap-title">ROADMAP</h1>
-      <p class="meta">UPDATED 2026-12-16 · v1.44.0</p>
+      <p class="meta">UPDATED 2026-12-21 · v1.45.0</p>
     </div>
   </section>
 
@@ -45,6 +45,10 @@
       <div class="roadmap-group">
         <h2 class="h2"><span class="slash" aria-hidden="true">//</span>SHIPPED</h2>
         <dl class="roadmap-list">
+          <div class="roadmap-item">
+            <dt class="roadmap-item__title">The conversation becomes a screen</dt>
+            <dd class="roadmap-item__text">An agent now opens in a conversation tab instead of a terminal, answered by the claude installed on your machine, on the same subscription and settings. Answers render as formatted text, and the agent's actions fold into groups, as in the Claude app: the running group glows and a test summary counts failures and errors. A file path it mentions becomes a link that opens beside the conversation, read-only when the file lives outside the vault, and a file that would run is only shown in the Finder. A question, a permission or a plan takes the place of the text box as a card you answer from the keyboard, with arrows, numbers, Enter and a step back, and a card that appears while you type ignores keys for 300 ms so a stray Enter approves nothing. The text box lists skills and commands on <code>/</code>, runs a shell line on <code>!</code> in a small terminal whose output goes with your next message, takes pasted images and stops the agent on Esc. Model, effort and mode sit under it; Max lights up in pixels and warns it can cost up to 3.5× more, and the last choice becomes the default without touching Claude Code's own settings. <code>Cmd+T</code> opens a new conversation, the tab menu moves a session between conversation and terminal, a closed agent resumes as a conversation, and the history of any session, even one born in a terminal, loads page by page. The pixel in an agent's tab now takes the tab's color, in black and white on a tab with none.</dd>
+          </div>
           <div class="roadmap-item">
             <dt class="roadmap-item__title">The agent in pixels</dt>
             <dd class="roadmap-item__text">The tab icon now says what the agent is doing. The spinning dots gave way to a 5×5 pixel animation in one of four states, each in its own color. Thinking, in purple, is a thread of nine pixels zigzagging across the grid. Running a command, in teal, is output scrolling up like a terminal, shown once a shell command has run for two seconds or while the session waits on one. Delegating, in orange, is a dot carried to a pulsing bar and back, while the agent waits on a subagent or while a claude it launched, like a plan run, keeps working, even after the agent itself has stopped. Needs you, in pink, is a question mark drawn stroke by stroke, next to the attention outline. An idle agent gets its usual icon back, in the terminal's color. The same icons show in the overflow menu, on the collapsed Agents button and on the Agents group headers, the tab never changes width, and with Reduce Motion on each one holds still.</dd>
@@ -292,16 +296,6 @@
           <div class="roadmap-item">
             <dt class="roadmap-item__title">Actions you can find</dt>
             <dd class="roadmap-item__text">Three doors that create a quick action with its folder and frontmatter already written, and a grid of every icon the app draws — so a name typed into YAML is always one that renders.</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="roadmap-group">
-        <h2 class="h2"><span class="slash" aria-hidden="true">//</span>NEXT</h2>
-        <dl class="roadmap-list">
-          <div class="roadmap-item">
-            <dt class="roadmap-item__title">The conversation becomes a screen</dt>
-            <dd class="roadmap-item__text">An agent in a conversation tab instead of a terminal, to reread a long answer and open what it made.</dd>
           </div>
         </dl>
       </div>
