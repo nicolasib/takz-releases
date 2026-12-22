@@ -1,229 +1,413 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>takz — notes, tasks and a terminal in one place</title>
-<meta name="description" content="takz is a local-first desktop app for macOS built on a folder of plain .md files: tasks, notes and a real zsh terminal, side by side. No cloud, no proprietary database, no lock-in.">
+<title>takz: seus agentes, com superpoderes</title>
+<meta name="description" content="Notas, tarefas e agentes num app só para macOS. O takz dá ao seu agente o contexto que falta: as suas notas em markdown, na sua pasta.">
+<meta name="theme-color" content="#99ff00">
+<meta property="og:title" content="takz: seus agentes, com superpoderes">
+<meta property="og:description" content="Notas, tarefas e agentes num app só para macOS.">
+<meta property="og:image" content="https://nicolasib.github.io/takz-releases/lp/filme.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Crect width='100' height='100' fill='%2399FF00'/%3E%3Cpath d='M13 63L36 82L60.5 16' stroke='%23162D04' stroke-width='8'/%3E%3Cpath d='M24 31H84' stroke='%23162D04' stroke-width='8'/%3E%3Cpath d='M65 46L87 83' stroke='%23162D04' stroke-width='8'/%3E%3Cpath d='M76 66L54 66' stroke='%23162D04' stroke-width='8'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="preload" href="lp/fontes/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="lp/lp.css">
+<script type="module" src="lp/lp.js"></script>
 </head>
 <body>
+<svg hidden aria-hidden="true">
+<symbol id="marca" viewBox="0 0 100 100"><path d="M13 63L36 82L60.5 16M24 31H84M65 46L87 83M76 66H54" fill="none" stroke="currentColor" stroke-width="9"/></symbol>
+<symbol id="i-columns-3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+<symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+<symbol id="i-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol>
+<symbol id="i-square-terminal" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></symbol>
+<symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+<symbol id="i-binoculars" viewBox="0 0 24 24"><path d="M10 10h4"/><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"/><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"/><path d="M 22 16 L 2 16"/><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"/><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057"/><path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78"/><path d="m2 2 20 20"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-grip-vertical" viewBox="0 0 24 24"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+<symbol id="i-list-filter" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-corner-down-right" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></symbol>
+<symbol id="i-hard-drive" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></symbol>
+<symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+</svg>
+<canvas id="palco" aria-hidden="true"></canvas>
 
-<a class="btn skip-link" href="#main">SKIP TO CONTENT</a>
-
-<!-- ── Nav ─────────────────────────────────────────────────────────────── -->
 <header class="nav">
-  <div class="wrap nav__inner">
-    <a class="nav__brand" href="index.html" aria-current="page">takz</a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="roadmap.html">ROADMAP</a>
-      <a href="https://github.com/nicolasib/takz-releases/releases/latest">DOWNLOAD</a>
-    </nav>
-  </div>
+  <a class="nav__marca" href="#topo"><svg aria-hidden="true"><use href="#marca"/></svg>takz</a>
+  <a href="#recursos">Recursos</a>
+  <a href="roadmap.html">Roadmap</a>
+  <a class="nav__baixar" href="https://github.com/nicolasib/takz-releases/releases/latest" data-baixar>Baixar</a>
 </header>
 
-<main id="main" tabindex="-1">
-
-  <!-- ── Hero ──────────────────────────────────────────────────────────── -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">// LOCAL-FIRST MACOS APP</p>
-
-      <h1 class="display hero__title">NOTES, TASKS<br class="lb"> AND A TERMINAL<br class="lb"> IN <span class="scribble">ONE PLACE.<svg class="scribble__mark" viewBox="0 0 640 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 21C118 7 258 5 392 10c78 3 164 9 240 2"/><path d="M40 31C158 21 300 19 430 24c68 2 138 5 186 1"/></svg></span></h1>
-
-      <div class="hero__foot">
-        <div class="hero__side">
-          <p class="meta">v1.0.0 · APPLE SILICON · MACOS 12+</p>
-        </div>
-        <div class="hero__main">
-          <p class="hero__lede">takz is a desktop app for macOS built on a folder of plain <code>.md</code> files. No cloud, no proprietary database, no lock-in. Your vault stays yours — editable by Obsidian, by Claude Code, by anything that can open a text file.</p>
-          <div class="hero__actions">
-            <span class="glow"><a class="btn btn--lime" href="https://github.com/nicolasib/takz-releases/releases/latest">DOWNLOAD FOR MACOS</a></span>
-            <a class="btn" href="roadmap.html">SEE THE ROADMAP</a>
-          </div>
+<main>
+  <!-- topo: o agente já com superpoderes -->
+  <section class="cena lima" id="topo" data-cena="topo">
+    <div class="fundo"></div>
+    <div class="miolo topo">
+      <div>
+        <h1 data-pal>Seu agente, com superpoderes.</h1>
+        <p>Notas, tarefas e agentes num app só. Seu agente lê o que você sabe e trabalha com isso.</p>
+        <div class="acoes">
+          <a class="btn btn--noite" href="https://github.com/nicolasib/takz-releases/releases/latest" data-baixar>Baixar para macOS</a>
+          <button class="btn btn--leve" type="button" data-filme><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Ver o filme</button>
         </div>
       </div>
+      <div class="ancora" data-ancora="topo"><svg class="pixbot" viewBox="0 0 36 34" aria-hidden="true"><path fill="#2f6d08" d="M6 0h24v1h-24zM4 1h28v1h-28zM3 2h30v1h-30zM3 3h5v1h-5zM28 3h5v1h-5zM2 4h4v1h-4zM30 4h4v1h-4zM2 5h4v1h-4zM30 5h4v1h-4zM2 6h3v1h-3zM31 6h3v1h-3zM2 7h3v1h-3zM31 7h3v1h-3zM2 8h3v1h-3zM31 8h3v1h-3zM2 9h3v1h-3zM31 9h3v1h-3zM2 10h3v1h-3zM31 10h3v1h-3zM2 11h3v1h-3zM31 11h3v1h-3zM2 12h3v1h-3zM31 12h3v1h-3zM2 13h3v1h-3zM31 13h3v1h-3zM2 14h3v1h-3zM31 14h3v1h-3zM2 15h3v1h-3zM31 15h3v1h-3zM2 16h3v1h-3zM31 16h3v1h-3zM2 17h3v1h-3zM31 17h3v1h-3zM2 18h4v1h-4zM30 18h4v1h-4zM2 19h4v1h-4zM30 19h4v1h-4zM3 20h5v1h-5zM28 20h5v1h-5zM3 21h30v1h-30zM4 22h28v1h-28zM6 23h24v1h-24zM10 24h16v1h-16zM10 25h16v1h-16zM10 26h16v1h-16zM10 27h16v1h-16zM10 28h16v1h-16zM10 29h16v1h-16zM10 30h16v1h-16zM10 31h16v1h-16z"/><path fill="#1d4a04" d="M0 10h2v1h-2zM34 10h2v1h-2zM0 11h2v1h-2zM34 11h2v1h-2zM0 12h2v1h-2zM34 12h2v1h-2zM0 13h2v1h-2zM34 13h2v1h-2zM0 14h2v1h-2zM34 14h2v1h-2zM8 26h2v1h-2zM26 26h2v1h-2zM8 27h2v1h-2zM26 27h2v1h-2zM8 28h2v1h-2zM26 28h2v1h-2zM8 29h2v1h-2zM26 29h2v1h-2zM8 30h2v1h-2zM26 30h2v1h-2zM10 32h6v1h-6zM20 32h6v1h-6zM10 33h6v1h-6zM20 33h6v1h-6z"/><path fill="#0b1c03" d="M8 3h20v1h-20zM6 4h24v1h-24zM6 5h24v1h-24zM5 6h26v1h-26zM5 7h26v1h-26zM5 8h26v1h-26zM5 9h5v1h-5zM14 9h8v1h-8zM26 9h5v1h-5zM5 10h3v1h-3zM16 10h4v1h-4zM28 10h3v1h-3zM5 11h3v1h-3zM16 11h4v1h-4zM28 11h3v1h-3zM5 12h2v1h-2zM17 12h2v1h-2zM29 12h2v1h-2zM5 13h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM5 14h26v1h-26zM5 15h26v1h-26zM5 16h26v1h-26zM5 17h26v1h-26zM6 18h24v1h-24zM6 19h24v1h-24zM8 20h20v1h-20z"/><path fill="#fff" d="M10 9h4v1h-4zM22 9h4v1h-4zM8 10h8v1h-8zM20 10h8v1h-8zM8 11h8v1h-8zM20 11h8v1h-8zM7 12h10v1h-10zM19 12h10v1h-10zM7 13h10v1h-10zM19 13h10v1h-10z"/></svg></div>
     </div>
+  </section>
 
-    <div class="wrap hero__shot">
-      <div class="shot shot--tilt-a chamfer">
-        <img src="assets/hero.png" width="2000" height="1285" alt="takz with two panes side by side: a zsh terminal running ls and grep over the vault on the left, and the rendered orbital-architecture note with its properties panel on the right.">
+  <!-- a história: sem contexto ele chuta; cada nota ligada muda uma linha da resposta -->
+  <section class="cena noite historia" id="contexto" data-cena="historia">
+    <div class="fundo"></div><canvas class="borda" data-origem="centro" aria-hidden="true"></canvas>
+    <div class="historia__quadro">
+      <div class="historia__titulos">
+        <h2 data-titulo="sem">Sem contexto, ele chuta.</h2>
+        <h2 data-titulo="com" data-fora>Com contexto, ele entrega.</h2>
+      </div>
+      <div class="mapa">
+        <svg class="mapa__fios" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M19 19H42V28"/><path d="M80 19H58V28"/><path d="M18 80H45V74"/><path d="M80 80H55V74"/>
+        </svg>
+        <div class="ancora" data-ancora="historia"></div>
+        <div class="mapa__notas">
+          <button class="nota" type="button" data-nota="1" aria-pressed="false" style="left:13%;top:18%"><span class="nota__folha"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="mono">publico.md</span></button>
+          <button class="nota" type="button" data-nota="2" aria-pressed="false" style="left:87%;top:18%"><span class="nota__folha"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span><span class="mono">precos.md</span></button>
+          <button class="nota" type="button" data-nota="3" aria-pressed="false" style="left:12%;top:78%"><span class="nota__folha"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="mono">roadmap.md</span></button>
+          <button class="nota" type="button" data-nota="4" aria-pressed="false" style="left:87%;top:78%"><span class="nota__folha"><svg class="ic" aria-hidden="true"><use href="#i-binoculars"/></svg></span><span class="mono">concorrentes.md</span></button>
+        </div>
+      </div>
+        <div class="app conversa historia__conversa">
+          <p class="balao">Monta o plano de lançamento do Orbital.</p>
+          <ol class="resposta">
+            <li data-linha="1"><span class="gen">Defina seu público-alvo.</span><span class="rica">Casais de 25 a 35 anos que hoje usam planilha. <span class="cita">publico.md</span></span></li>
+            <li data-linha="2"><span class="gen">Escolha um preço competitivo.</span><span class="rica">R$ 19/mês com 14 dias grátis, como decidido na call. <span class="cita">precos.md</span></span></li>
+            <li data-linha="3"><span class="gen">Monte um cronograma.</span><span class="rica">Beta com 40 casais em 20 jan. Lançamento em 12 fev. <span class="cita">roadmap.md</span></span></li>
+            <li data-linha="4"><span class="gen">Crie uma mensagem forte.</span><span class="rica">Ele divide as contas da casa sozinho. Nenhum concorrente faz isso. <span class="cita">concorrentes.md</span></span></li>
+          </ol>
+          <div class="compositor" aria-hidden="true"><span>Message the agent. Type / for skills, ! for a command</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></i></div>
+        </div>
+      <h2 class="historia__fim">Agora ele tem superpoderes.</h2>
+    </div>
+  </section>
+
+  <!-- os quatro poderes, com o app ao lado -->
+  <section class="cena lima poderes" id="poderes" data-cena="poderes">
+    <div class="fundo"></div>
+    <h2 class="sr">O que ele faz com esse contexto</h2>
+    <div class="miolo poderes__grade">
+      <div class="passos">
+      <article class="passo" data-passo="planeja">
+        <h3>Planeja</h3>
+        <p>Cada tarefa é uma nota. O quadro e o seu dia leem os mesmos arquivos que o agente, com a agenda do lado.</p>
+        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-columns-3"/></svg>Kanban com as suas colunas</li><li><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>My Day: atrasadas, hoje e bloqueadas</li><li><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>Agenda do Calendário do Mac</li><li><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>Prazo, prioridade e #tag no título</li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Uma tarefa que espera a outra</li></ul>
+      </article>
+      <article class="passo" data-passo="escreve">
+        <h3>Escreve</h3>
+        <p>Markdown que já aparece formatado. Digite [[ e uma nota encontra a outra.</p>
+        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Editor ao vivo, com tabelas e callouts</li><li><svg class="ic" aria-hidden="true"><use href="#i-corner-down-right"/></svg>Linked from: quem aponta para cá</li><li><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Properties no topo de cada nota</li><li><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Templates com data e título prontos</li><li><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg>Scratchpad para o rascunho rápido</li></ul>
+      </article>
+      <article class="passo" data-passo="programa">
+        <h3>Programa</h3>
+        <p>Terminal, editor de código e Git ao lado das notas do projeto.</p>
+        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-square-terminal"/></svg>Terminal de verdade, com o seu shell</li><li><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Editor de código e prévia de HTML</li><li><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Stage, commit e push num clique</li><li><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg>Branches e merge</li><li><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Conflitos com Ours, Theirs ou Both</li></ul>
+      </article>
+      <article class="passo" data-passo="pesquisa">
+        <h3>Pesquisa</h3>
+        <p>Ele procura nas suas notas antes de responder e mostra de onde tirou.</p>
+        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>Conversa com o Claude Code numa aba</li><li><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>Ações do agente agrupadas numa linha</li><li><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg>Permissão, plano e pergunta em cartões</li><li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Busca dentro de todas as notas</li><li><svg class="ic" aria-hidden="true"><use href="#i-keyboard"/></svg>Quick switcher para achar qualquer coisa</li></ul>
+      </article>
+      </div>
+      <div class="poderes__janela">
+        <div class="ancoras-janela" aria-hidden="true"><i class="ancora" data-ancora="planeja"></i><i class="ancora" data-ancora="escreve"></i><i class="ancora" data-ancora="programa"></i><i class="ancora" data-ancora="pesquisa"></i></div>
+        <div class="app janela" id="janela">
+          <div class="lado" aria-hidden="true"><b>Tasks</b><span><svg class="ic" aria-hidden="true"><use href="#i-columns-3"/></svg>Kanban</span><span><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>My Day</span><hr><b>Git</b><span><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg>Git</span><hr><span><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>0-tasks</span><span><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>calls</span><span><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>concorrentes.md</span><span><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>context.md</span><span><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>marca.md</span><span><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>precos.md</span><span><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>publico.md</span><span><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>roadmap.md</span><em><svg class="ic" aria-hidden="true"><use href="#i-folder-open"/></svg>orbital</em></div>
+          <div class="tela tela--on" data-tela="planeja">
+            <div class="abas"><span class="semaforo" aria-hidden="true"><i></i><i></i><i></i></span><span class="aba aba--on"><svg class="ic" aria-hidden="true"><use href="#i-columns-3"/></svg>Kanban</span><span class="mais"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></div>
+            <div class="quadro" data-quadro>
+              <div class="coluna" data-coluna="todo"><header><svg class="ic" aria-hidden="true"><use href="#i-grip-vertical"/></svg><b>Todo</b><span data-conta>3</span></header><ul><li class="cartao"><button class="caixa" type="button" role="checkbox" aria-checked="false" aria-label="Convidar os 40 casais do beta"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Convidar os 40 casais do beta</span><span class="cartao__m"><i class="tag">#beta</i><i>Friday</i><i class=pri data-p=alta>alta</i></span></li><li class="cartao"><button class="caixa" type="button" role="checkbox" aria-checked="false" aria-label="Página de preços"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Página de preços</span><span class="cartao__m"><i class="tag">#landing</i><i>Tomorrow</i><i class=pri data-p=média>média</i></span></li><li class="cartao"><button class="caixa" type="button" role="checkbox" aria-checked="false" aria-label="Roteiro do vídeo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Roteiro do vídeo</span><span class="cartao__m"><i class="tag">#marca</i></span></li></ul></div>
+              <div class="coluna" data-coluna="doing"><header><svg class="ic" aria-hidden="true"><use href="#i-grip-vertical"/></svg><b>Doing</b><span data-conta>3</span></header><ul><li class="cartao" data-demo><button class="caixa" type="button" role="checkbox" aria-checked="false" aria-label="Copy da landing"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Copy da landing</span><span class="cartao__m"><i class="tag">#landing</i><i>Today</i><i class=pri data-p=alta>alta</i></span></li><li class="cartao"><button class="caixa" type="button" role="checkbox" aria-checked="false" aria-label="Divisão automática das contas"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Divisão automática das contas</span><span class="cartao__m"><i class="tag">#produto</i><i>Today</i><i class=pri data-p=urgente>urgente</i></span></li><li class="cartao"><button class="caixa" type="button" role="checkbox" aria-checked="false" aria-label="Onboarding do casal"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Onboarding do casal</span><span class="cartao__m"><i class="tag">#produto</i><i>Thursday</i><i class=pri data-p=média>média</i></span></li></ul></div>
+              <div class="coluna" data-coluna="done"><header><svg class="ic" aria-hidden="true"><use href="#i-grip-vertical"/></svg><b>Done</b><span data-conta>2</span></header><ul><li class="cartao cartao--feito"><button class="caixa" type="button" role="checkbox" aria-checked="true" aria-label="Lista de espera"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Lista de espera</span><span class="cartao__m"><i class="tag">#crescimento</i></span></li><li class="cartao cartao--feito"><button class="caixa" type="button" role="checkbox" aria-checked="true" aria-label="Call de pricing"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Call de pricing</span><span class="cartao__m"><i class="tag">#preços</i></span></li></ul></div>
+            </div>
+            <div class="agenda"><b>Mon, Dec 21</b><ol><li style="--de:9.5;--ate:10;--c:var(--azul)"><span>Daily do Orbital</span><time>9:30</time></li><li style="--de:10;--ate:11;--c:var(--verde)"><span>Revisão da landing</span><time>10:00</time></li><li style="--de:14;--ate:14.75;--c:var(--violeta)"><span>Casal da lista de espera</span><time>14:00</time></li><li style="--de:15.5;--ate:16.5;--c:var(--laranja)"><span>Convites do beta</span><time>15:30</time></li><li style="--de:17;--ate:17.6;--c:var(--anil)"><span>Ensaio do lançamento</span><time>17:00</time></li></ol></div>
+          </div>
+          <div class="tela" data-tela="escreve">
+            <div class="abas"><span class="semaforo" aria-hidden="true"><i></i><i></i><i></i></span><span class="aba aba--on"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>mensagem.md</span><span class="aba"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>concorrentes.md</span><span class="mais"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></div>
+            <div class="nota-aberta">
+              <p class="nota-aberta__titulo">Mensagem do lançamento</p>
+              <dl><dt><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>tags</dt><dd><i class="tag">landing</i><i class="tag">marca</i></dd><dt><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>prazo</dt><dd>12/02/2027</dd></dl>
+              <p>Dinheiro sem culpa: <strong>ninguém é cobrado como devedor do outro.</strong></p>
+              <p class="escreve"><span data-digita>A diferença está em </span><span class="wl" data-wl hidden>concorrentes</span><span data-resto></span><i class="cursor"></i></p>
+              <ul class="sugere" data-sugere hidden aria-hidden="true"><li class="on"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>concorrentes</li><li><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>context</li><li><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>marca</li></ul>
+              <p class="citado">Tom de voz: leve, de amigo, sem jargão de banco.</p>
+              <p class="ligada-de">Linked from <span class="cita">marca</span> <span class="cita">roadmap</span> <span class="cita">landing</span></p>
+            </div>
+          </div>
+          <div class="tela" data-tela="programa">
+            <div class="abas"><span class="semaforo" aria-hidden="true"><i></i><i></i><i></i></span><span class="aba aba--on"><svg class="ic" aria-hidden="true"><use href="#i-square-terminal"/></svg>orbital</span><span class="aba aba--on" data-direita><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg>Git</span></div>
+            <div class="terminal mono" data-terminal>
+              <p><i>~/orbital</i> git switch -c divisao</p><p class="fraco">Switched to a new branch</p>
+              <p><i>~/orbital</i> pnpm test</p><p><u>✓</u> divide as contas pela renda</p><p><u>✓</u> arredonda os centavos</p><p><u>✓</u> avisa quando falta um gasto</p><p class="fraco">Tests  3 passed (3)</p>
+              <p><i>~/orbital</i> <b class="cursor"></b></p>
+            </div>
+            <div class="git"><b>Changes <small>2</small></b><p class="git__arq"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>src/dividir.ts<em>M</em></p><p class="git__arq"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>precos.md<em>M</em></p>
+              <div class="dif mono"><p>export function dividir(total) {</p><p class="menos">  return total / 2</p><p class="mais-l">  const [a, b] = rendas()</p><p class="mais-l">  return total * a / (a + b)</p><p>}</p></div>
+              <p class="git__msg">Divide pela renda de cada um</p><p class="git__acao"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Back up now</p></div>
+          </div>
+          <div class="tela" data-tela="pesquisa">
+            <div class="abas"><span class="semaforo" aria-hidden="true"><i></i><i></i><i></i></span><span class="aba aba--on"><canvas class="pix5" data-pix5="pensando" data-cor='#8fd62f' width="5" height="5" aria-hidden="true"></canvas>Orbital · preços</span><span class="mais"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></div>
+            <div class="conversa-aberta">
+              <p class="balao">Por que o preço ficou em R$ 19?</p>
+              <p class="agrupa"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>Read 6 files and searched code</p>
+              <p>Porque o de R$ 29 travou o cadastro no teste. Na call de 8 de dezembro vocês fecharam:</p>
+              <ul><li>R$ 19/mês com 14 dias grátis <span class="cita">precos.md</span></li><li>Um plano só, para os dois <span class="cita">calls/08-12-2026-pricing.md</span></li></ul>
+              <p>Quer que eu atualize a página de preços com isso?</p>
+              <div class="compositor" aria-hidden="true"><span>Message the agent. Type / for skills, ! for a command</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></i></div>
+            </div>
+          </div>
+          <canvas class="blocos" aria-hidden="true"></canvas>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ── Marquee ───────────────────────────────────────────────────────── -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span class="marquee__item">TASKS // NOTES // TERMINAL // MARKDOWN // LOCAL-FIRST //</span>
-      <span class="marquee__item">TASKS // NOTES // TERMINAL // MARKDOWN // LOCAL-FIRST //</span>
+  <!-- as IAs -->
+  <section class="cena papel ias" id="ias" data-cena="ias">
+    <div class="fundo"></div><canvas class="borda" data-origem="direita" aria-hidden="true"></canvas>
+    <div class="miolo">
+      <h2 data-pal>Use a IA que você já tem.</h2>
+      <p class="linha-fina">O takz roda o CLI que está no seu Mac, com a assinatura que você já paga. Todos trabalham lado a lado e o takz não cobra nada por isso.</p>
+      <ul class="ias__fila">
+        <li data-ia="0"><i class="ancora"></i>Claude Code</li><li data-ia="1"><i class="ancora"></i>Codex</li><li data-ia="2"><i class="ancora"></i>Gemini</li><li data-ia="3"><i class="ancora"></i>Grok</li><li data-ia="4"><i class="ancora"></i>OpenCode</li>
+      </ul>
+      <p class="ias__nota">Usa outro? Ponha o comando em Custom. Com o Claude Code você ganha mais: aba de conversa, estado do agente ao vivo e retomada de sessão.</p>
     </div>
-  </div>
+  </section>
 
-  <!-- ── The three pillars ─────────────────────────────────────────────── -->
-  <section class="section">
-    <div class="wrap">
-      <div class="split split--3">
-
-        <article>
-          <p class="eyebrow">// 01 TASKS</p>
-          <h2 class="pillar__title">A task is a file.</h2>
-          <p class="pillar__body"><code>type: task</code> in the frontmatter, plus <code>status</code>, <code>due</code>, tags and whatever custom fields you invent. Drag a card across the Kanban and what changes is the file's frontmatter. Kanban, a filterable table and a 'my day' view, all reading the same files.</p>
-        </article>
-
-        <article>
-          <p class="eyebrow">// 02 NOTES</p>
-          <h2 class="pillar__title">Markdown, live.</h2>
-          <p class="pillar__body">A live-preview editor on CodeMirror 6. <code>[[wikilinks]]</code> with autocomplete and backlinks, frontmatter as an editable properties panel, tables you edit in place, and a file explorer over the whole vault.</p>
-        </article>
-
-        <article>
-          <p class="eyebrow">// 03 TERMINAL</p>
-          <h2 class="pillar__title">A real shell, in a tab.</h2>
-          <p class="pillar__body">zsh, as many tabs as you want, rooted at your vault. Built for one thing above all: running Claude Code beside the notes it's writing about.</p>
-        </article>
-
-      </div>
-
-      <div class="pillars__shots">
-        <figure class="shot-figure">
-          <figcaption class="meta">FIG. 01 · KANBAN</figcaption>
-          <div class="shot shot--tilt-b chamfer">
-            <img src="assets/tasks.png" width="2000" height="1285" loading="lazy" alt="The takz Kanban board with three populated columns — Todo with five cards, Doing with two and Done with two — each card showing its tags, its priority and, where set, a due date.">
+  <!-- o painel -->
+  <section class="cena papel painel" id="painel" data-cena="painel">
+    <div class="fundo"></div>
+    <div class="miolo">
+      <h2 data-pal>Vários agentes. Um só painel.</h2>
+      <p class="linha-fina">Você vê quem está trabalhando e quem parou para perguntar. Responda aí embaixo e ele volta ao trabalho.</p>
+      <div class="painel__palco">
+        <i class="ancora" data-ancora="painel"></i>
+        <div class="app janela janela--painel" id="demo-agentes">
+          <div class="tela tela--on">
+            <div class="abas"><span class="semaforo" aria-hidden="true"><i></i><i></i><i></i></span><span class="aba" data-aba="Orbital · landing"><canvas class="pix5" data-pix5="pensando" data-cor='#8fd62f' width="5" height="5" aria-hidden="true"></canvas>Orbital · landing</span><span class="aba aba--on" data-aba="Orbital · preços"><canvas class="pix5" data-pix5="precisa" data-cor='#ff9639' width="5" height="5" aria-hidden="true"></canvas>Orbital · preços</span><span class="aba" data-aba="API"><canvas class="pix5" data-pix5="rodando" data-cor='#2bb9f0' width="5" height="5" aria-hidden="true"></canvas>API</span></div>
+            <div class="conversa-aberta" data-chat aria-live="polite"></div>
+            <div class="agentes">
+              <b>Agents</b>
+              <section data-g="needs"><h4><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg>Needs you <small></small></h4><ul></ul></section>
+              <section data-g="working"><h4><canvas class="pix5" data-pix5="pensando" width="5" height="5" aria-hidden="true"></canvas>Working <small></small></h4><ul></ul></section>
+              <section data-g="waiting"><h4><canvas class="pix5" data-pix5="rodando" width="5" height="5" aria-hidden="true"></canvas>Waiting <small></small></h4><ul></ul></section>
+              <section data-g="idle"><h4><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>Idle <small></small></h4><ul></ul></section>
+            </div>
           </div>
-        </figure>
-
-        <figure class="shot-figure">
-          <figcaption class="meta">FIG. 02 · LIVE PREVIEW</figcaption>
-          <div class="shot shot--tilt-a chamfer">
-            <img src="assets/notes.png" width="2000" height="1285" loading="lazy" alt="The orbital-architecture note filling the takz window: an editable properties panel on top, then live-preview markdown with a rendered table and wikilinks.">
-          </div>
-        </figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ── Features ──────────────────────────────────────────────────────── -->
-  <section class="section features">
-    <div class="wrap">
-      <h2 class="sr-only">Features</h2>
-      <div class="features__grid">
-
-        <article class="card chamfer">
-          <div class="card__body chamfer">
-            <h3 class="card__title">SPLITS &amp; TAB DRAG</h3>
-            <p class="card__text">Split any pane, nest them, drag tabs between them. The layout is remembered per vault.</p>
-          </div>
+  <!-- o trabalho vira contexto -->
+  <section class="cena noite" id="trabalho" data-cena="trabalho">
+    <div class="fundo"></div><canvas class="borda" data-origem="esquerda" aria-hidden="true"></canvas>
+    <div class="miolo trabalho">
+      <div class="trabalho__topo"><h2 data-pal>O trabalho vira contexto.</h2><i class="ancora" data-ancora="trabalho"></i></div>
+      <div class="caixas">
+        <article class="caixa-g caixa-g--calls">
+          <div><h3>A call vira nota</h3><p>Grava a sua voz e o som do Mac, transcreve em português no próprio computador e apaga o áudio depois de salvar.</p></div>
+          <canvas class="onda" aria-hidden="true"></canvas>
+          <ol class="falas"><li><b>Eu</b>O de R$ 29 travou o cadastro.</li><li><b>Outros</b>Então fecha em R$ 19, com 14 dias grátis.</li><li><b>Eu</b>Fechado. Um plano só, para os dois.</li></ol>
+          <p class="arquivo mono"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>calls/08-12-2026-pricing.md</p>
         </article>
-
-        <article class="card chamfer">
-          <div class="card__body chamfer">
-            <h3 class="card__title">THEMES</h3>
-            <p class="card__text">Three-layer theming. Import any tweakcn theme, then override colors, radius and four font slots.</p>
-          </div>
+        <article class="caixa-g caixa-g--acoes">
+          <h3>Um prompt, um botão</h3><p>Cada quick action é um arquivo .md. Você clica e o agente começa.</p>
+          <div class="teclas"><button type="button" data-acao="Resume a call de hoje"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></button><button type="button" data-acao="Escreve o changelog"><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg></button><button type="button" data-acao="Revisa a landing"><svg class="ic" aria-hidden="true"><use href="#i-wand-sparkles"/></svg></button><button type="button" data-acao="Lança a versão"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></button></div>
+          <p class="mono digitado" data-prompt aria-live="polite">Escolha uma ação</p>
         </article>
-
-        <article class="card chamfer">
-          <div class="card__body chamfer">
-            <h3 class="card__title">QUICK SWITCHER</h3>
-            <p class="card__text"><code>Cmd+P</code> across names, titles and aliases. <code>Cmd+Shift+F</code> for full-text with snippets.</p>
-          </div>
+        <article class="caixa-g caixa-g--mcp">
+          <h3>O agente mexe no app</h3><p>Com o MCP ligado, ele busca, abre e cria notas, e move as tarefas no quadro.</p>
+          <ol class="mono chamadas"><li>search<i>"preço"</i></li><li>open_file<i>precos.md</i></li><li>create_note<i>pagina-de-precos</i></li><li>set_task_status<i>doing</i></li></ol>
         </article>
-
-        <article class="card chamfer">
-          <div class="card__body chamfer">
-            <h3 class="card__title">CODE EDITOR</h3>
-            <p class="card__text">Open <code>.ts</code>, <code>.py</code>, <code>.json</code>, <code>.css</code> with syntax highlight, line numbers and find &amp; replace.</p>
-          </div>
+        <article class="caixa-g caixa-g--bastao">
+          <div><h3>Sessão longa? Passa o bastão</h3><p>O agente escreve o resumo da sessão numa nota. O próximo lê e continua dali.</p></div>
+          <div class="bastao" aria-hidden="true"><span class="mini" style="--a:#6cb600"><svg class="pixbot" viewBox="0 0 36 34" aria-hidden="true"><path fill="#6cb600" d="M6 0h24v1h-24zM4 1h28v1h-28zM3 2h30v1h-30zM3 3h5v1h-5zM28 3h5v1h-5zM2 4h4v1h-4zM30 4h4v1h-4zM2 5h4v1h-4zM30 5h4v1h-4zM2 6h3v1h-3zM31 6h3v1h-3zM2 7h3v1h-3zM31 7h3v1h-3zM2 8h3v1h-3zM31 8h3v1h-3zM2 9h3v1h-3zM31 9h3v1h-3zM2 10h3v1h-3zM31 10h3v1h-3zM2 11h3v1h-3zM31 11h3v1h-3zM2 12h3v1h-3zM31 12h3v1h-3zM2 13h3v1h-3zM31 13h3v1h-3zM2 14h3v1h-3zM31 14h3v1h-3zM2 15h3v1h-3zM31 15h3v1h-3zM2 16h3v1h-3zM31 16h3v1h-3zM2 17h3v1h-3zM31 17h3v1h-3zM2 18h4v1h-4zM30 18h4v1h-4zM2 19h4v1h-4zM30 19h4v1h-4zM3 20h5v1h-5zM28 20h5v1h-5zM3 21h30v1h-30zM4 22h28v1h-28zM6 23h24v1h-24zM10 24h16v1h-16zM10 25h16v1h-16zM10 26h16v1h-16zM10 27h16v1h-16zM10 28h16v1h-16zM10 29h16v1h-16zM10 30h16v1h-16zM10 31h16v1h-16z"/><path fill="#437800" d="M0 10h2v1h-2zM34 10h2v1h-2zM0 11h2v1h-2zM34 11h2v1h-2zM0 12h2v1h-2zM34 12h2v1h-2zM0 13h2v1h-2zM34 13h2v1h-2zM0 14h2v1h-2zM34 14h2v1h-2zM8 26h2v1h-2zM26 26h2v1h-2zM8 27h2v1h-2zM26 27h2v1h-2zM8 28h2v1h-2zM26 28h2v1h-2zM8 29h2v1h-2zM26 29h2v1h-2zM8 30h2v1h-2zM26 30h2v1h-2zM10 32h6v1h-6zM20 32h6v1h-6zM10 33h6v1h-6zM20 33h6v1h-6z"/><path fill="#0b1c03" d="M8 3h20v1h-20zM6 4h24v1h-24zM6 5h24v1h-24zM5 6h26v1h-26zM5 7h26v1h-26zM5 8h26v1h-26zM5 9h5v1h-5zM14 9h8v1h-8zM26 9h5v1h-5zM5 10h3v1h-3zM16 10h4v1h-4zM28 10h3v1h-3zM5 11h3v1h-3zM16 11h4v1h-4zM28 11h3v1h-3zM5 12h2v1h-2zM17 12h2v1h-2zM29 12h2v1h-2zM5 13h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM5 14h26v1h-26zM5 15h26v1h-26zM5 16h26v1h-26zM5 17h26v1h-26zM6 18h24v1h-24zM6 19h24v1h-24zM8 20h20v1h-20z"/><path fill="#fff" d="M10 9h4v1h-4zM22 9h4v1h-4zM8 10h8v1h-8zM20 10h8v1h-8zM8 11h8v1h-8zM20 11h8v1h-8zM7 12h10v1h-10zM19 12h10v1h-10zM7 13h10v1h-10zM19 13h10v1h-10z"/></svg></span><span class="papelzinho"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></span><span class="mini"><svg class="pixbot" viewBox="0 0 36 34" aria-hidden="true"><path fill="#d8b501" d="M6 0h24v1h-24zM4 1h28v1h-28zM3 2h30v1h-30zM3 3h5v1h-5zM28 3h5v1h-5zM2 4h4v1h-4zM30 4h4v1h-4zM2 5h4v1h-4zM30 5h4v1h-4zM2 6h3v1h-3zM31 6h3v1h-3zM2 7h3v1h-3zM31 7h3v1h-3zM2 8h3v1h-3zM31 8h3v1h-3zM2 9h3v1h-3zM31 9h3v1h-3zM2 10h3v1h-3zM31 10h3v1h-3zM2 11h3v1h-3zM31 11h3v1h-3zM2 12h3v1h-3zM31 12h3v1h-3zM2 13h3v1h-3zM31 13h3v1h-3zM2 14h3v1h-3zM31 14h3v1h-3zM2 15h3v1h-3zM31 15h3v1h-3zM2 16h3v1h-3zM31 16h3v1h-3zM2 17h3v1h-3zM31 17h3v1h-3zM2 18h4v1h-4zM30 18h4v1h-4zM2 19h4v1h-4zM30 19h4v1h-4zM3 20h5v1h-5zM28 20h5v1h-5zM3 21h30v1h-30zM4 22h28v1h-28zM6 23h24v1h-24zM10 24h16v1h-16zM10 25h16v1h-16zM10 26h16v1h-16zM10 27h16v1h-16zM10 28h16v1h-16zM10 29h16v1h-16zM10 30h16v1h-16zM10 31h16v1h-16z"/><path fill="#9c8200" d="M0 10h2v1h-2zM34 10h2v1h-2zM0 11h2v1h-2zM34 11h2v1h-2zM0 12h2v1h-2zM34 12h2v1h-2zM0 13h2v1h-2zM34 13h2v1h-2zM0 14h2v1h-2zM34 14h2v1h-2zM8 26h2v1h-2zM26 26h2v1h-2zM8 27h2v1h-2zM26 27h2v1h-2zM8 28h2v1h-2zM26 28h2v1h-2zM8 29h2v1h-2zM26 29h2v1h-2zM8 30h2v1h-2zM26 30h2v1h-2zM10 32h6v1h-6zM20 32h6v1h-6zM10 33h6v1h-6zM20 33h6v1h-6z"/><path fill="#0b1c03" d="M8 3h20v1h-20zM6 4h24v1h-24zM6 5h24v1h-24zM5 6h26v1h-26zM5 7h26v1h-26zM5 8h26v1h-26zM5 9h5v1h-5zM14 9h8v1h-8zM26 9h5v1h-5zM5 10h3v1h-3zM16 10h4v1h-4zM28 10h3v1h-3zM5 11h3v1h-3zM16 11h4v1h-4zM28 11h3v1h-3zM5 12h2v1h-2zM17 12h2v1h-2zM29 12h2v1h-2zM5 13h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM5 14h26v1h-26zM5 15h26v1h-26zM5 16h26v1h-26zM5 17h26v1h-26zM6 18h24v1h-24zM6 19h24v1h-24zM8 20h20v1h-20z"/><path fill="#fff" d="M10 9h4v1h-4zM22 9h4v1h-4zM8 10h8v1h-8zM20 10h8v1h-8zM8 11h8v1h-8zM20 11h8v1h-8zM7 12h10v1h-10zM19 12h10v1h-10zM7 13h10v1h-10zM19 13h10v1h-10z"/></svg></span></div>
         </article>
-
-        <article class="card chamfer">
-          <div class="card__body chamfer">
-            <h3 class="card__title">HTML PREVIEW</h3>
-            <p class="card__text">Toggle any <code>.html</code> between source and rendered page. <code>Cmd+R</code> to refresh.</p>
-          </div>
-        </article>
-
-        <article class="card chamfer">
-          <div class="card__body chamfer">
-            <h3 class="card__title">MCP SERVER</h3>
-            <p class="card__text">takz exposes its own MCP server. Claude Code, in the terminal tab, can open files, create notes and move Kanban cards — in the window you are looking at.</p>
-          </div>
-        </article>
-
-        <article class="card chamfer">
-          <div class="card__body chamfer">
-            <h3 class="card__title">EXTERNAL EDITS</h3>
-            <p class="card__text">Obsidian or an agent can rewrite the vault under you. takz notices, and never silently overwrites your unsaved buffer.</p>
-          </div>
-        </article>
-
-        <article class="card chamfer">
-          <div class="card__body chamfer">
-            <h3 class="card__title">ATOMIC WRITES</h3>
-            <p class="card__text">Unknown frontmatter fields, formatting and syntax the app did not author survive every single write.</p>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
 
-  <hr class="rule">
-
-  <!-- ── Download — a band: heading at one edge, the CTA at the other ──── -->
-  <section class="section">
-    <div class="wrap bar">
-      <h2 class="h2"><span class="slash" aria-hidden="true">//</span>GET IT</h2>
-      <div class="bar__end">
-        <a class="btn btn--lime btn--lg" href="https://github.com/nicolasib/takz-releases/releases/latest">DOWNLOAD FOR MACOS</a>
-        <p class="meta">takz-1.0.0-arm64.dmg · APPLE SILICON · MACOS 12 OR NEWER</p>
+  <!-- temas: a página inteira muda -->
+  <section class="cena temas" id="temas" data-cena="temas" data-tema-atual="takz">
+    <div class="fundo"></div><canvas class="borda" data-origem="direita" aria-hidden="true"></canvas>
+    <canvas class="blocos blocos--secao" aria-hidden="true"></canvas>
+    <div class="miolo temas__grade">
+      <div>
+        <h2 data-pal>Do seu jeito.</h2>
+        <p class="linha-fina">Traga um tema do tweakcn ou monte o seu, com 33 cores. Mude as fontes, os cantos e solte os painéis.</p>
+        <div class="temas__lista"><button type="button" class="tema" data-tema="takz" aria-pressed="false"><i aria-hidden="true"></i>Default (takz)</button><button type="button" class="tema" data-tema="violeta" aria-pressed="false"><i aria-hidden="true"></i>Violet Bloom</button><button type="button" class="tema" data-tema="rosa" aria-pressed="false"><i aria-hidden="true"></i>Bubblegum</button><button type="button" class="tema" data-tema="claro" aria-pressed="false"><i aria-hidden="true"></i>Claude</button></div>
+      </div>
+      <div class="temas__palco">
+        <i class="ancora" data-ancora="temas"></i>
+        <div class="app mini-app" data-app-tema>
+          <div class="abas"><span class="semaforo" aria-hidden="true"><i></i><i></i><i></i></span><span class="aba aba--on"><svg class="ic" aria-hidden="true"><use href="#i-columns-3"/></svg>Kanban</span></div>
+          <div class="quadro"><div class="coluna" data-coluna="x"><header><svg class="ic" aria-hidden="true"><use href="#i-grip-vertical"/></svg><b>Doing</b><span data-conta>2</span></header><ul><li class="cartao"><button class="caixa" type="button" role="checkbox" aria-checked="false" aria-label="Divisão automática das contas"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Divisão automática das contas</span><span class="cartao__m"><i class="tag">#produto</i><i>Today</i><i class=pri data-p=urgente>urgente</i></span></li><li class="cartao"><button class="caixa" type="button" role="checkbox" aria-checked="false" aria-label="Onboarding do casal"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Onboarding do casal</span><span class="cartao__m"><i class="tag">#produto</i><i>Thursday</i><i class=pri data-p=média>média</i></span></li></ul></div><div class="coluna" data-coluna="y"><header><svg class="ic" aria-hidden="true"><use href="#i-grip-vertical"/></svg><b>Done</b><span data-conta>2</span></header><ul><li class="cartao cartao--feito"><button class="caixa" type="button" role="checkbox" aria-checked="true" aria-label="Copy da landing"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Copy da landing</span><span class="cartao__m"><i class="tag">#landing</i></span></li><li class="cartao cartao--feito"><button class="caixa" type="button" role="checkbox" aria-checked="true" aria-label="Lista de espera"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><span class="cartao__t">Lista de espera</span><span class="cartao__m"><i class="tag">#crescimento</i></span></li></ul></div></div>
+          <div class="ajustes"><label><input type="checkbox" data-solto><i></i>Floating panes</label><label>Radius<input type="range" min="0" max="20" value="10" data-raio></label></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ── The inverted tail: the honest part beside the updater ─────────── -->
-  <div class="section section--invert">
-    <div class="wrap">
-      <div class="split split--lead">
-
-        <section>
-          <h2 class="h2"><span class="slash" aria-hidden="true">//</span>THE HONEST PART</h2>
-          <div class="prose">
-            <p>takz is signed ad-hoc, not with an Apple Developer ID, and it is not notarized. The first time you open it, macOS will refuse. This is the whole workaround, and you only do it once:</p>
-            <pre class="code chamfer"><code>xattr -dr com.apple.quarantine /Applications/takz.app</code></pre>
-            <p>Or: System Settings → Privacy &amp; Security → Open Anyway. <mark class="mark">Once is all it takes — the updates the app installs for itself are never quarantined, so this never comes back.</mark></p>
-          </div>
+  <!-- tudo -->
+  <section class="cena noite" id="recursos" data-cena="recursos">
+    <div class="fundo"></div><canvas class="borda" data-origem="centro" aria-hidden="true"></canvas>
+    <div class="miolo tudo">
+      <div class="tudo__topo"><h2 data-pal>Tudo que vem junto.</h2><i class="ancora" data-ancora="recursos"></i></div>
+      <div class="paleta">
+        <label class="paleta__busca"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Buscar um recurso</span><input type="search" placeholder="Busque um recurso: git, tabela, call…" autocomplete="off" spellcheck="false" data-busca></label>
+        <nav class="paleta__cats" aria-label="Categorias"><button type="button" data-cat="0" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span>Agentes</span><small>12</small></button><button type="button" data-cat="1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg><span>Conversa</span><small>13</small></button><button type="button" data-cat="2" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-columns-3"/></svg><span>Tarefas</span><small>11</small></button><button type="button" data-cat="3" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span>Notas</span><small>16</small></button><button type="button" data-cat="4" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Agenda e calls</span><small>9</small></button><button type="button" data-cat="5" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-square-terminal"/></svg><span>Terminal</span><small>6</small></button><button type="button" data-cat="6" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg><span>Código e Git</span><small>8</small></button><button type="button" data-cat="7" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-panel-left"/></svg><span>Janela</span><small>10</small></button><button type="button" data-cat="8" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>Aparência</span><small>7</small></button><button type="button" data-cat="9" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Seus dados</span><small>7</small></button><button type="button" data-cat="10" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg><span>MCP</span><small>5</small></button></nav>
+        <div class="paleta__lista" data-lista>
+        <section class="grupo" id="g-0" data-grupo-nome="Agentes">
+          <h3 class="sr">Agentes</h3>
+          <ul><li tabindex="-1"><b>Painel Agents</b><kbd>⌘⌥B</kbd><span>Todos os agentes da janela, separados por quem precisa de você e quem está trabalhando.</span></li><li tabindex="-1"><b>Pixel do agente</b><span>Um ícone animado na aba mostra se ele pensa, roda um comando, delega ou espera você.</span></li><li tabindex="-1"><b>Última ação</b><span>Passe o mouse e veja a última coisa que o agente fez.</span></li><li tabindex="-1"><b>Tempo na linha</b><span>Há quanto tempo cada agente está naquele estado.</span></li><li tabindex="-1"><b>Stow in Agents</b><span>Tire a aba da frente sem parar o agente.</span></li><li tabindex="-1"><b>Resume</b><span>Reabriu o app? Volte à sessão do Claude Code na mesma aba.</span></li><li tabindex="-1"><b>Attention alert</b><span>A aba ganha contorno quando o agente para ou toca o sino.</span></li><li tabindex="-1"><b>New agent terminal</b><kbd>⌃A</kbd><span>Abre o CLI de agente que você escolheu, num terminal.</span></li><li tabindex="-1"><b>Quick actions</b><span>Um prompt pronto por arquivo .md. Um clique e o agente começa.</span></li><li tabindex="-1"><b>Ações na barra</b><span>Fixe as favoritas na lateral, com ícone e na ordem que quiser.</span></li><li tabindex="-1"><b>Hand off</b><span>Passe o trabalho para uma sessão nova, com o resumo escrito pelo próprio agente.</span></li><li tabindex="-1"><b>Projects</b><span>Etiqueta colorida por projeto nos terminais e no painel Agents.</span></li></ul>
         </section>
-
-        <section>
-          <h2 class="h2"><span class="slash" aria-hidden="true">//</span>IT UPDATES ITSELF</h2>
-          <div class="prose">
-            <p>takz checks a static JSON feed on launch and every six hours. When a new version exists it downloads in the background and verifies its SHA-256 — and then it waits. It never restarts on its own: you click <strong>Restart to update</strong> when your terminals are done. If anything goes wrong mid-swap, the previous app is put back.</p>
-          </div>
+        <section class="grupo" id="g-1" data-grupo-nome="Conversa">
+          <h3 class="sr">Conversa</h3>
+          <ul><li tabindex="-1"><b>New conversation</b><kbd>⌘T</kbd><span>Fale com o Claude Code numa aba de verdade, com respostas formatadas.</span></li><li tabindex="-1"><b>Ações agrupadas</b><span>Os passos do agente viram uma linha só, que abre quando você quer.</span></li><li tabindex="-1"><b>Cartão de permissão</b><kbd>1 2 3</kbd><span>Veja o comando ou a mudança antes de liberar.</span></li><li tabindex="-1"><b>Cartão de plano</b><span>Leia o plano e aprove, ou peça para continuar planejando.</span></li><li tabindex="-1"><b>Cartão de pergunta</b><kbd>↑ ↓ ↵</kbd><span>Responda às perguntas do agente sem tirar a mão do teclado.</span></li><li tabindex="-1"><b>Permission mode</b><kbd>⇧Tab</kbd><span>Pergunte antes, edite sozinho, só planeje ou decida tudo.</span></li><li tabindex="-1"><b>Model e Effort</b><span>Troque o modelo e quanto ele pensa, no meio da conversa.</span></li><li tabindex="-1"><b>Skills e comandos</b><kbd>/</kbd><span>Digite barra e escolha entre os que você já tem.</span></li><li tabindex="-1"><b>Comando rápido</b><kbd>!</kbd><span>Rode um comando do terminal sem sair da conversa.</span></li><li tabindex="-1"><b>Imagens</b><kbd>⌘V</kbd><span>Cole, arraste ou anexe imagens na mensagem.</span></li><li tabindex="-1"><b>Fila de mensagens</b><span>Escreva enquanto ele trabalha. A mensagem espera a vez.</span></li><li tabindex="-1"><b>Links de arquivos</b><span>Clique num arquivo citado e ele abre ao lado.</span></li><li tabindex="-1"><b>Open in terminal</b><span>Leve a mesma sessão da conversa para o terminal, e de volta.</span></li></ul>
         </section>
-
+        <section class="grupo" id="g-2" data-grupo-nome="Tarefas">
+          <h3 class="sr">Tarefas</h3>
+          <ul><li tabindex="-1"><b>Kanban</b><span>Um quadro em que cada cartão é uma nota sua.</span></li><li tabindex="-1"><b>Colunas suas</b><span>Crie, renomeie, recolha e reordene.</span></li><li tabindex="-1"><b>My Day</b><span>Atrasadas, de hoje e bloqueadas numa lista só.</span></li><li tabindex="-1"><b>Close the day</b><span>Um clique leva o que você marcou para a coluna concluída.</span></li><li tabindex="-1"><b>Priority</b><kbd>!p0</kbd><span>Quatro níveis por cor. Dá para digitar direto no título.</span></li><li tabindex="-1"><b>Tags</b><kbd>#tag</kbd><span>Escreva a tag no título e ela vira etiqueta.</span></li><li tabindex="-1"><b>Due date</b><span>Hoje, amanhã ou uma data no calendário.</span></li><li tabindex="-1"><b>Blocked by task</b><span>Diga o que trava a tarefa. Ela se solta quando a outra termina.</span></li><li tabindex="-1"><b>Filter e Sort</b><span>Filtre por tag e prioridade, ordene por prazo ou à mão.</span></li><li tabindex="-1"><b>Painel da tarefa</b><span>Abra a nota inteira ao lado do quadro.</span></li><li tabindex="-1"><b>Import Kanban.md</b><span>Traga um quadro que já existe em markdown.</span></li></ul>
+        </section>
+        <section class="grupo" id="g-3" data-grupo-nome="Notas">
+          <h3 class="sr">Notas</h3>
+          <ul><li tabindex="-1"><b>Editor ao vivo</b><span>O markdown já aparece formatado enquanto você escreve.</span></li><li tabindex="-1"><b>Wikilinks</b><kbd>[[</kbd><span>Digite [[ e ligue uma nota a outra.</span></li><li tabindex="-1"><b>Linked from</b><span>Veja quais notas apontam para esta.</span></li><li tabindex="-1"><b>Links que seguem</b><span>Renomeie ou mova uma nota e os links continuam certos.</span></li><li tabindex="-1"><b>Properties</b><span>Texto, lista, número, data e checkbox no topo da nota.</span></li><li tabindex="-1"><b>Tabelas</b><kbd>⌘⇧T</kbd><span>Edite na célula, arraste linhas e colunas.</span></li><li tabindex="-1"><b>Callouts</b><span>Caixas de destaque coloridas, com ícone.</span></li><li tabindex="-1"><b>Blocos de código</b><span>Com a linguagem e um botão de copiar.</span></li><li tabindex="-1"><b>Colar imagem</b><kbd>⌘V</kbd><span>Cole e ela fica salva no vault, já na nota.</span></li><li tabindex="-1"><b>Checklist</b><kbd>⌘L</kbd><span>Marque a linha como feita.</span></li><li tabindex="-1"><b>Templates</b><kbd>⌘⇧I</kbd><span>Comece de um modelo com data, hora e título preenchidos.</span></li><li tabindex="-1"><b>Scratchpad</b><kbd>⌘⌥S</kbd><span>Um rascunho que abre ao lado do que você escreve.</span></li><li tabindex="-1"><b>Reading mode</b><span>A nota limpa, só para ler.</span></li><li tabindex="-1"><b>Busca no documento</b><kbd>⌘F</kbd><span>Procure e troque, com expressão regular se precisar.</span></li><li tabindex="-1"><b>Volta onde parou</b><span>Cursor, rolagem e desfazer ficam guardados ao trocar de aba.</span></li><li tabindex="-1"><b>Contadores</b><span>Palavras, caracteres e backlinks no rodapé.</span></li></ul>
+        </section>
+        <section class="grupo" id="g-4" data-grupo-nome="Agenda e calls">
+          <h3 class="sr">Agenda e calls</h3>
+          <ul><li tabindex="-1"><b>Agenda</b><span>Os eventos do Calendário do Mac dentro do takz, em qualquer dia.</span></li><li tabindex="-1"><b>Detalhe do evento</b><span>Quem vai, a descrição e os links.</span></li><li tabindex="-1"><b>Join Google Meet</b><span>Entre na reunião com um clique.</span></li><li tabindex="-1"><b>Seus calendários</b><span>Escolha quais aparecem.</span></li><li tabindex="-1"><b>Record call</b><kbd>⌘⌥R</kbd><span>Grava a sua voz e o som do Mac. No fim, vira texto.</span></li><li tabindex="-1"><b>Record in-person</b><span>Conversa presencial, só com o microfone.</span></li><li tabindex="-1"><b>Notice calls</b><span>Percebe que a call começou e oferece gravar.</span></li><li tabindex="-1"><b>Quem falou</b><span>O texto separa você dos outros.</span></li><li tabindex="-1"><b>Direto no vault</b><span>A transcrição nasce como nota, com data e participantes.</span></li></ul>
+        </section>
+        <section class="grupo" id="g-5" data-grupo-nome="Terminal">
+          <h3 class="sr">Terminal</h3>
+          <ul><li tabindex="-1"><b>New terminal</b><kbd>⌃`</kbd><span>Um terminal de verdade, com o seu shell, numa aba.</span></li><li tabindex="-1"><b>Na pasta da nota</b><kbd>⌘⇧`</kbd><span>Abre o terminal já na pasta em que você está.</span></li><li tabindex="-1"><b>Process title</b><span>A aba mostra o que o processo está fazendo.</span></li><li tabindex="-1"><b>Nome, ícone e cor</b><span>Reconheça cada terminal de relance.</span></li><li tabindex="-1"><b>Histórico longo</b><span>Role para trás por 10.000 linhas.</span></li><li tabindex="-1"><b>Aviso ao fechar</b><span>Pergunta antes de fechar a janela com algo rodando.</span></li></ul>
+        </section>
+        <section class="grupo" id="g-6" data-grupo-nome="Código e Git">
+          <h3 class="sr">Código e Git</h3>
+          <ul><li tabindex="-1"><b>Editor de código</b><span>Arquivos de texto com cores e números de linha.</span></li><li tabindex="-1"><b>Prévia de HTML</b><kbd>⌘R</kbd><span>Alterne entre o código e a página.</span></li><li tabindex="-1"><b>Format JSON</b><span>Arruma o arquivo com um clique.</span></li><li tabindex="-1"><b>Changes</b><span>Stage, unstage e diff por arquivo.</span></li><li tabindex="-1"><b>Back up now</b><span>Stage, commit e push de uma vez.</span></li><li tabindex="-1"><b>Branches</b><span>Crie, troque e faça merge.</span></li><li tabindex="-1"><b>Conflitos</b><span>Resolva com três botões: Ours, Theirs ou Both.</span></li><li tabindex="-1"><b>History</b><span>Commits, os que faltam enviar e o link do PR.</span></li></ul>
+        </section>
+        <section class="grupo" id="g-7" data-grupo-nome="Janela">
+          <h3 class="sr">Janela</h3>
+          <ul><li tabindex="-1"><b>Quick switcher</b><kbd>⌘P</kbd><span>Ache arquivos, telas, comandos e ações pelo nome.</span></li><li tabindex="-1"><b>Busca no conteúdo</b><kbd>⌘⇧F</kbd><span>Procura dentro das notas, sem ligar para acento.</span></li><li tabindex="-1"><b>Divisões</b><span>Arraste abas e divida a tela como quiser.</span></li><li tabindex="-1"><b>Laterais livres</b><kbd>⌘⌥E</kbd><span>As laterais aceitam qualquer aba.</span></li><li tabindex="-1"><b>Tudo volta</b><span>Abas, divisões e larguras voltam ao reabrir.</span></li><li tabindex="-1"><b>Vários vaults</b><span>Cada vault na sua janela.</span></li><li tabindex="-1"><b>Pinned</b><span>Os arquivos do dia a dia fixos no topo.</span></li><li tabindex="-1"><b>Cor por item</b><span>Sete cores para pastas e arquivos.</span></li><li tabindex="-1"><b>Arrastar do Finder</b><span>Solte para copiar. Com ⌘, move.</span></li><li tabindex="-1"><b>Keyboard</b><span>Troque qualquer atalho. O app avisa quando dá conflito.</span></li></ul>
+        </section>
+        <section class="grupo" id="g-8" data-grupo-nome="Aparência">
+          <h3 class="sr">Aparência</h3>
+          <ul><li tabindex="-1"><b>Dark mode</b><span>Claro e escuro em todo tema.</span></li><li tabindex="-1"><b>New theme</b><span>Um editor com 33 cores, claro e escuro lado a lado.</span></li><li tabindex="-1"><b>Import tweakcn theme</b><span>Cole um tema do tweakcn e use na hora.</span></li><li tabindex="-1"><b>Primary color e Radius</b><span>A cor principal e o quanto os cantos arredondam.</span></li><li tabindex="-1"><b>Floating panes</b><span>Cada painel vira um cartão solto.</span></li><li tabindex="-1"><b>Quatro fontes</b><span>Interface, notas, código e terminal.</span></li><li tabindex="-1"><b>Reduce motion</b><span>Respeita a opção do macOS.</span></li></ul>
+        </section>
+        <section class="grupo" id="g-9" data-grupo-nome="Seus dados">
+          <h3 class="sr">Seus dados</h3>
+          <ul><li tabindex="-1"><b>Arquivos comuns</b><span>Notas e tarefas são .md numa pasta sua.</span></li><li tabindex="-1"><b>Sem conta</b><span>Não tem cadastro nem telemetria.</span></li><li tabindex="-1"><b>Autosave</b><span>Salva sozinho depois de dois segundos de pausa.</span></li><li tabindex="-1"><b>Escrita segura</b><span>Grava num arquivo temporário e só depois troca.</span></li><li tabindex="-1"><b>Aviso de conflito</b><span>Outro programa mexeu no arquivo? Você escolhe a versão.</span></li><li tabindex="-1"><b>Lixeira</b><span>Apagar manda para a Lixeira do Mac.</span></li><li tabindex="-1"><b>Updates</b><span>Baixa a versão nova, confere e troca quando você clica.</span></li></ul>
+        </section>
+        <section class="grupo" id="g-10" data-grupo-nome="MCP">
+          <h3 class="sr">MCP</h3>
+          <ul><li tabindex="-1"><b>O agente no vault</b><span>Ele lista, lê e busca notas, tarefas e links.</span></li><li tabindex="-1"><b>O agente no quadro</b><span>Cria notas, muda propriedades e o status das tarefas.</span></li><li tabindex="-1"><b>O agente na janela</b><span>Abre arquivos, telas, terminais e troca de aba.</span></li><li tabindex="-1"><b>Um token por vault</b><span>Cada agente mexe só no vault certo.</span></li><li tabindex="-1"><b>Comando pronto</b><span>Copie, cole no terminal e conecte o Claude Code.</span></li></ul>
+        </section>
+          <p class="vazio" data-vazio hidden>Nada com esse nome. Tente outra palavra.</p>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
+  <!-- os dados -->
+  <section class="cena papel" id="dados" data-cena="dados">
+    <div class="fundo"></div><canvas class="borda" data-origem="esquerda" aria-hidden="true"></canvas>
+    <div class="miolo dados">
+      <div class="folha" data-folha>
+        <div class="folha__chave" role="group" aria-label="Ver como"><button type="button" data-ver="nota" aria-pressed="true">No takz</button><button type="button" data-ver="arquivo" aria-pressed="false">Na pasta</button></div>
+        <div class="folha__nota"><h3>Preços</h3><p class="folha__tag"><i>decidido</i></p><p>R$ 19/mês com 14 dias grátis. <strong>Um plano só</strong>, para os dois.</p><p>Fonte: <u>calls/08-12-2026-pricing</u></p></div>
+        <pre class="folha__md mono" hidden>---
+title: Preços
+tags: [decidido]
+---
+R$ 19/mês com 14 dias grátis.
+**Um plano só**, para os dois.
+
+Fonte: [[calls/08-12-2026-pricing]]</pre>
+        <p class="folha__caminho mono"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>~/orbital/precos.md</p>
+        <i class="ancora" data-ancora="dados"></i>
+      </div>
+      <div class="dados__texto">
+        <h2 data-pal>Suas notas ficam no seu Mac.</h2>
+        <p>São arquivos .md numa pasta sua. Sem conta, sem telemetria. Se um dia você largar o takz, elas continuam abrindo em qualquer editor.</p>
+        <p>O que o agente lê vai para a IA que você escolheu, como já acontece no terminal. O takz não tem servidor para receber as suas notas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- fim -->
+  <section class="cena noite" id="baixar" data-cena="fim">
+    <div class="fundo"></div><canvas class="borda" data-origem="centro" aria-hidden="true"></canvas>
+    <div class="miolo fim">
+      <i class="ancora" data-ancora="fim"></i>
+      <p class="fim__marca"><svg aria-hidden="true"><use href="#marca"/></svg>takz</p>
+      <h2>Seus agentes, com superpoderes.</h2>
+      <a class="btn btn--lima" href="https://github.com/nicolasib/takz-releases/releases/latest" data-baixar>Baixar para macOS</a>
+      <div class="instala">
+        <p>Precisa de um Mac com Apple Silicon e macOS 12 ou mais novo. Agenda e calls pedem o 14.4. A interface é em inglês.</p>
+        <div><p>Na primeira vez, o macOS bloqueia o app, porque ele não é notarizado pela Apple. Arraste para Aplicativos e rode:</p>
+        <button class="comando mono" type="button" data-copia="xattr -dr com.apple.quarantine /Applications/takz.app"><span>xattr -dr com.apple.quarantine /Applications/takz.app</span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr">Copiar comando</span></button></div>
+      </div>
+    </div>
+    <footer class="miolo rodape"><a href="roadmap.html">Roadmap</a><a href="https://github.com/nicolasib/takz-releases/releases">Versões</a><p>Filme: música “Blip Stream”, de Kevin MacLeod (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p></footer>
+  </section>
 </main>
 
-<!-- ── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="footer section--invert">
-  <div class="wrap footer__inner">
-    <p class="footer__brand">takz — built by Nicolas Ibraim</p>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="roadmap.html">ROADMAP</a>
-      <a href="https://github.com/nicolasib/takz-releases/releases/latest">RELEASES</a>
-    </nav>
-    <p class="meta">UPDATED AUGUST 2026</p>
-  </div>
-</footer>
-
+<dialog class="cinema" aria-label="Filme do takz"><video controls playsinline preload="none" poster="lp/filme.jpg" src="lp/filme.mp4"></video><button class="btn btn--lima" type="button" data-fecha>Fechar</button></dialog>
 </body>
 </html>
