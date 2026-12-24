@@ -1,9 +1,9 @@
 {
-  "version": "1.49.0",
-  "url": "https://github.com/nicolasib/takz-releases/releases/download/v1.49.0/takz-1.49.0-arm64.zip",
-  "sha256": "565a615bf61708e257499b2690341b604adc63532c9e103257c3a6ad4ddb5acc",
-  "size": 152052152,
-  "pubDate": "2026-12-24T19:22:51.115Z",
-  "notes": "Com várias conversas abertas ao mesmo tempo, o takz perdia fluidez, e o menu lateral abria em câmera lenta. Esta versão conserta isso. Nada muda de lugar nem de aparência.\n\n## O menu lateral abre na hora\n\nCom três conversas longas lado a lado, o menu levava seis segundos para abrir. **Agora leva menos de meio segundo,** e fechar também.\n\n## Várias conversas escrevendo ao mesmo tempo\n\nCom três agentes respondendo juntos, a tela caía para perto de 67 quadros por segundo. **Agora fica perto de 120,** o máximo de uma tela de 120 Hz.\n\n- **O brilho do texto é o mesmo,** mas pesa cerca de cinco vezes menos.\n- **A conversa abre pelo fim.** O takz monta as mensagens mais recentes e traz as antigas conforme você sobe, sem a posição pular.\n\n## O que você ainda pode notar\n\n- **Uma resposta gigante,** de milhares de linhas, ainda segura a tela por um instante quando aparece.\n- **Uma cápsula que você abriu** volta fechada se a conversa rolar para bem longe dela, e um texto selecionado perde a seleção.",
+  "version": "1.49.1",
+  "url": "https://github.com/nicolasib/takz-releases/releases/download/v1.49.1/takz-1.49.1-arm64.zip",
+  "sha256": "12d7440f2e85b9f9a7d8f16da42c72effa15fd1abbe1a4c1cc7054a849938e1b",
+  "size": 152055442,
+  "pubDate": "2026-12-24T20:11:50.772Z",
+  "notes": "Quando o Claude responde com uma imagem, ela agora aparece na conversa. Antes, você via só o endereço dela, escrito como texto.\n\n## A imagem na resposta\n\n- **Vale para qualquer imagem deste Mac,** dentro ou fora do vault.\n- **Um clique abre a imagem maior,** dentro da própria tab; outro clique ou `Esc` fecha, como na imagem que você envia.\n- **Se o agente refizer o arquivo** e citar de novo, aparece a versão nova.\n- **O histórico não pula** quando você sobe por uma conversa com imagens.\n\n## O que ainda não faz\n\n- **Imagem da internet continua como texto.** Se ela carregasse sozinha, o takz acessaria qualquer site que uma resposta citasse.\n- **Dentro de uma tabela e no cartão de plano,** a imagem continua como texto.",
   "minMacOS": "12.0"
 }
