@@ -1,9 +1,9 @@
 {
-  "version": "1.50.0",
-  "url": "https://github.com/nicolasib/takz-releases/releases/download/v1.50.0/takz-1.50.0-arm64.zip",
-  "sha256": "f2c544c87d430fbd6a01f3ddf4111e1bc2e5dd5deb7f0f291534451e3d25feec",
-  "size": 152056064,
-  "pubDate": "2026-12-25T04:21:57.654Z",
-  "notes": "Agora você sai de perto do Mac e continua a mesma conversa pelo app do Claude no celular. O `/remote-control`, que não funcionava no chat do takz, virou um botão na caixa de texto.\n\n## O botão de Remote Control\n\nÉ o ícone de celular ao lado do clipe.\n\n- **Um clique liga,** e a conversa aparece no app do Claude do celular. O ícone fica azul enquanto ela está ligada.\n- **O cartão que abre** tem *Copy link* e *Turn off*. Se a conexão cair, o ícone fica âmbar enquanto tenta voltar; se falhar, fica vermelho, com o motivo e *Try again*.\n- **`/remote-control` e `/rc` fazem o mesmo.** O que você escrever depois vira o nome da conversa no app.\n\n## O que você faz no celular aparece no Mac\n\n- **A mensagem entra na conversa,** no lugar certo, com a marca *from the Claude app*. A marca continua lá quando você reabre a conversa.\n- **A permissão respondida no celular** tira o cartão do Mac e deixa uma linha dizendo o que foi respondido por lá.\n\n## Quando desliga\n\n- **Em *Turn off*, ao fechar a aba, em *Open in terminal* e ao fechar o takz.** O takz só mostra desligado depois que o Claude Code confirma.\n- **Nunca liga sozinho,** nem quando você reabre o takz. Cada conversa tem o seu.\n\n## O que você precisa saber\n\n- **Precisa de um plano pago do Claude,** com o login do claude.ai. Sem isso, o cartão mostra o motivo.\n- **O Mac precisa ficar acordado.**\n- **Com ele ligado, a conversa fica guardada nos servidores da Anthropic.**\n- **A linha da permissão não diz se você permitiu ou negou,** porque o Claude Code não informa.",
+  "version": "1.50.1",
+  "url": "https://github.com/nicolasib/takz-releases/releases/download/v1.50.1/takz-1.50.1-arm64.zip",
+  "sha256": "46d39c69dda0b1168e5f843246c5dbc1dae7b16c4579288d3eace24a14aed97d",
+  "size": 152057984,
+  "pubDate": "2026-12-25T14:27:33.381Z",
+  "notes": "O `/clear` agora limpa a tela e começa uma conversa nova. Antes, o Claude já esquecia o que tinha sido dito, mas as mensagens antigas continuavam ali.\n\n## O `/clear` na conversa\n\n- **A aba volta ao estado de um chat novo,** e a conversa anterior continua no histórico.\n- **O que é da conversa nova fica:** a mensagem que você já tinha deixado na fila, o texto que ainda não enviou e o nome que você deu à aba.\n- **O comando em segundo plano continua rodando,** com o botão de parar.\n- **Se você fechar e reabrir a aba logo depois,** aparece um chat novo, e não a conversa antiga.\n\n## O que você precisa saber\n\n- **A barra de contexto não volta a zero depois do `/clear`,** e pode até subir. O número vem do próprio Claude Code.",
   "minMacOS": "12.0"
 }
